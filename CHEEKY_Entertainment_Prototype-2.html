@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>CHEEKY — Entertainment, all in one place</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--panel2:#1d1d1d;--gold:#e8bd55;--muted:#a5a5a5;--line:#292929;--white:#f7f4ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.app{min-height:100vh;padding-bottom:100px}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090909ed;backdrop-filter:blur(12px);z-index:5}
+.logo{font-weight:950;letter-spacing:3px;font-size:25px;color:var(--gold)}.logo span{color:#fff}
+.header-right{display:flex;align-items:center;gap:12px}.pill{border:1px solid #55451f;color:var(--gold);padding:9px 14px;border-radius:24px;background:#211b0e;font-size:12px;font-weight:700}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#f0d27f,#936a20);display:grid;place-items:center;color:#111;font-weight:900}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1500px;margin:auto}
+aside{padding:28px 18px;border-right:1px solid var(--line);min-height:calc(100vh - 72px)}
+.nav-label{font-size:10px;letter-spacing:2px;color:#777;margin:18px 12px 10px}
+.nav{width:100%;border:0;background:transparent;color:#aaa;text-align:left;padding:12px;border-radius:9px;margin:2px 0;font-weight:650}
+.nav:hover,.nav.active{background:#242015;color:var(--gold)}
+main{padding:30px 4vw 60px;min-width:0}
+.hero{border:1px solid #4c3c1d;border-radius:20px;padding:34px;min-height:240px;background:radial-gradient(ellipse at 80% 20%,#55421c 0%,transparent 45%),linear-gradient(115deg,#201b11,#111 70%);display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden}
+.eyebrow{color:var(--gold);letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.03;margin:12px 0;max-width:600px}.hero p{color:#c2bba9;max-width:520px;line-height:1.6}.hero-mark{font-size:clamp(90px,15vw,180px);font-weight:1000;color:#e8bd5520;letter-spacing:-12px;line-height:1}
+.primary{border:0;background:var(--gold);color:#17130a;padding:12px 18px;border-radius:8px;font-weight:850}.secondary{border:1px solid #51472f;background:#17140e;color:var(--gold);padding:11px 16px;border-radius:8px;font-weight:750}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:34px 0 16px;gap:12px}.section-head h2{font-size:21px;margin:0}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:13px;min-width:0}.cover{aspect-ratio:1/1;border-radius:9px;background:linear-gradient(135deg,#3b301a,#171717);display:grid;place-items:center;font-size:40px;color:var(--gold);position:relative;overflow:hidden}.cover:after{content:"";position:absolute;width:120px;height:120px;border:1px solid #e8bd5530;border-radius:50%}.card h3{font-size:14px;margin:12px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card p{font-size:12px;color:var(--muted);margin:0 0 10px}.card button{width:100%;padding:9px;border:1px solid #4b3b1c;background:#211b0e;color:var(--gold);border-radius:7px;font-size:12px;font-weight:750}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}.quick button{background:#171717;border:1px solid var(--line);color:#eee;border-radius:10px;padding:16px 10px;text-align:left}.quick b{display:block;color:var(--gold);font-size:22px;margin-bottom:6px}.quick span{font-size:12px;color:#aaa}
+.notice{margin-top:26px;border:1px solid #51421f;background:#17140e;padding:14px 16px;border-radius:10px;color:#c9bd9e;font-size:12px;line-height:1.55}
+.panel{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:14px;margin-top:22px}.panel h2{margin-top:0}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.file-label{display:inline-block;background:#242015;color:var(--gold);border:1px solid #574721;border-radius:8px;padding:11px 14px;font-weight:750;font-size:13px;cursor:pointer}.file-label input{display:none}
+.track{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}.track:last-child{border:0}.track small{color:var(--muted)}
+.empty{padding:24px;border:1px dashed #454545;border-radius:12px;color:#aaa;text-align:center;line-height:1.6}
+.search{width:min(420px,100%);padding:12px 14px;border-radius:9px;background:#171717;border:1px solid #393939;color:#fff}
+.player{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#111;border-top:1px solid #393126;padding:12px 4vw;display:flex;align-items:center;gap:18px}
+.now{min-width:180px;display:flex;align-items:center;gap:10px}.mini-cover{width:42px;height:42px;border-radius:7px;background:#342a17;display:grid;place-items:center;color:var(--gold)}.now strong{font-size:12px;display:block}.now small{color:#aaa;font-size:11px}
+.controls{display:flex;align-items:center;gap:12px;margin:auto}.controls button{background:transparent;color:#eee;border:0;font-size:19px}.controls .play{background:var(--gold);color:#111;width:36px;height:36px;border-radius:50%}
+.progress{height:4px;background:#383838;border-radius:5px;flex:1;max-width:360px}.progress span{display:block;width:0;height:100%;background:var(--gold);border-radius:5px}
+.footer-note{font-size:11px;color:#777;text-align:center;margin:25px 0}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:75px minmax(0,1fr)}aside{padding:20px 8px}.nav{font-size:0;text-align:center}.nav: first-letter{font-size:18px}.nav-label{font-size:0}.hero-mark{display:none}.quick{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){header{padding:0 16px;height:62px}.layout{display:block}aside{position:fixed;bottom:68px;left:0;right:0;z-index:6;min-height:0;height:58px;background:#101010;border-right:0;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:5px}.nav{margin:0;padding:6px 4px;font-size:9px;text-align:center;width:auto;flex:1}.nav-label{display:none}main{padding:20px 16px 30px}.hero{padding:24px;min-height:210px}.hero h1{font-size:35px}.grid{gap:10px}.card{padding:9px}.player{padding:9px 12px;gap:8px}.now{min-width:0;flex:1}.progress{display:none}.controls{margin:0}.controls button{font-size:16px}.now strong{max-width:100px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">CHEEKY<span>.</span></div><div class="header-right"><span class="pill">ENTERTAINMENT, ALL IN ONE PLACE</span><div class="avatar">C</div></div></header>
+<div class="layout">
+<aside>
+<div class="nav-label">DISCOVER</div>
+<button class="nav active" data-page="home">⌂ &nbsp; Home</button>
+<button class="nav" data-page="music">♫ &nbsp; Music</button>
+<button class="nav" data-page="videos">▣ &nbsp; Videos</button>
+<button class="nav" data-page="podcasts">◉ &nbsp; Podcasts</button>
+<button class="nav" data-page="audiobooks">▤ &nbsp; Audiobooks</button>
+<div class="nav-label">YOUR SPACE</div>
+<button class="nav" data-page="library">♡ &nbsp; Your Library</button>
+<button class="nav" data-page="premium">✦ &nbsp; Go Premium</button>
+</aside>
+<main id="main"></main>
+</div>
+<div class="player">
+<div class="now"><div class="mini-cover">♫</div><div><strong id="nowTitle">CHEEKY preview player</strong><small id="nowSub">Add your own licensed audio</small></div></div>
+<div class="controls"><button aria-label="Previous">Ⅱ</button><button class="play" id="playBtn" aria-label="Play">▶</button><button aria-label="Next">≫</button></div>
+<div class="progress"><span id="progressFill"></span></div>
+<audio id="audio" style="display:none"></audio>
+</div>
+</div>
+<script>
+const demo = [
+ {type:'music',icon:'♫',title:'Midnight Drive',by:'CHEEKY Selects',desc:'Demo collection'},
+ {type:'music',icon:'♪',title:'Golden Hour',by:'Independent Artists',desc:'Demo collection'},
+ {type:'video',icon:'▶',title:'Creator Spotlight',by:'CHEEKY Originals',desc:'Video preview slot'},
+ {type:'podcast',icon:'◉',title:'The Daily Conversation',by:'CHEEKY Podcasts',desc:'Podcast preview slot'},
+ {type:'book',icon:'▤',title:'Stories After Dark',by:'CHEEKY Reads',desc:'Audiobook preview slot'},
+ {type:'video',icon:'▣',title:'Culture & Trends',by:'CHEEKY TV',desc:'Video preview slot'},
+ {type:'podcast',icon:'◉',title:'The Creative Mind',by:'Independent Creators',desc:'Podcast preview slot'},
+ {type:'book',icon:'▤',title:'The Long Way Home',by:'Independent Authors',desc:'Audiobook preview slot'}
+];
+let localFiles=[]; let currentUrl=null; let page='home';
+const main=document.getElementById('main'), audio=document.getElementById('audio');
+function card(x){return `<article class="card"><div class="cover">${x.icon}</div><h3>${x.title}</h3><p>${x.by}</p><button onclick="playItem('${encodeURIComponent(x.title)}')">＋ Add to your library</button></article>`}
+function section(title,items){return `<div class="section-head"><h2>${title}</h2><span class="muted">Explore CHEEKY</span></div><div class="grid">${items.map(card).join('')}</div>`}
+function home(){main.innerHTML=`<section class="hero"><div><div class="eyebrow">WELCOME TO YOUR ENTERTAINMENT WORLD</div><h1>Everything you love.<br><span style="color:var(--gold)">All in one place.</span></h1><p>Discover music, videos, podcasts and audiobooks — all under one roof.</p><button class="primary" onclick="show('music')">Explore CHEEKY</button></div><div class="hero-mark">C.</div></section><div class="quick"><button onclick="show('music')"><b>♫</b>Music<span>Listen and discover</span></button><button onclick="show('videos')"><b>▶</b>Videos<span>Watch creators</span></button><button onclick="show('podcasts')"><b>◉</b>Podcasts<span>Hear new voices</span></button><button onclick="show('audiobooks')"><b>▤</b>Audiobooks<span>Listen to stories</span></button></div>${section('Made for discovery',demo)}<div class="notice"><b>Early preview:</b> This is CHEEKY's first interactive design prototype. The sample titles are placeholders, not a licensed music or video catalogue. Add audio or video files you own or have permission to use to test playback on this device.</div>`}
+function show(p){page=p;document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(p==='home'){home();return}
+let title={music:'Music',videos:'Videos',podcasts:'Podcasts',audiobooks:'Audiobooks',library:'Your Library',premium:'CHEEKY Premium'}[p]||'CHEEKY';
+let types={music:'music',videos:'video',podcasts:'podcast',audiobooks:'book'};
+let items=demo.filter(x=>x.type===types[p]);
+let intro={music:'Discover songs, albums and playlists from artists who have permission to share their work.',videos:'Watch music videos, entertainment and creator content.',podcasts:'Find conversations, stories and shows from independent voices.',audiobooks:'Listen to audiobooks and narrated stories.',library:'Your saved content and files on this device.',premium:'A future subscription plan for an ad-free, enhanced CHEEKY experience.'}[p];
+let content='';
+if(p==='library') content=`<div class="panel"><h2>Your device library</h2><p class="muted">Files you add here stay on this device and are not uploaded for other users.</p><div id="fileList">${renderFiles()}</div></div>`;
+else if(p==='premium') content=`<div class="panel"><div class="eyebrow">COMING IN A FUTURE RELEASE</div><h2>Make more room for entertainment.</h2><p class="muted">Proposed Premium price: KSh 299/month. Payments are not connected in this prototype, and no money will be charged.</p><button class="primary" disabled style="opacity:.5;cursor:not-allowed">Premium subscriptions coming later</button></div><div class="notice">Before taking payments, CHEEKY needs a secure backend, payment-provider integration, subscription controls, customer support and clear cancellation/refund terms.</div>`;
+else content=section('Explore '+title,items);
+main.innerHTML=`<div class="eyebrow">CHEEKY / ${title.toUpperCase()}</div><div class="section-head"><h2>${title}</h2></div><p class="muted">${intro}</p>${content}<div class="panel"><h2>Test with your own content</h2><p class="muted">Choose audio or video files that you own or are licensed to use. Playback is local to this browser.</p><div class="row"><label class="file-label">＋ Add audio files<input type="file" accept="audio/*" multiple onchange="addFiles(this.files,'audio')"></label><label class="file-label">＋ Add video files<input type="file" accept="video/*" multiple onchange="addFiles(this.files,'video')"></label></div></div>`;
+}
+function renderFiles(){if(!localFiles.length)return '<div class="empty">Your library is empty.<br>Add your own licensed audio or video files to test CHEEKY playback.</div>';return localFiles.map((f,i)=>`<div class="track"><div><b>${f.name}</b><br><small>${f.kind} · stored only in this browser session</small></div><button class="secondary" onclick="playFile(${i})">Play</button></div>`).join('')}
+function addFiles(files,kind){[...files].forEach(f=>localFiles.push({name:f.name,kind,url:URL.createObjectURL(f)}));show(page)}
+function playFile(i){const f=localFiles[i];if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=f.url;audio.src=f.url;audio.play();document.getElementById('nowTitle').textContent=f.name;document.getElementById('nowSub').textContent='Playing local file';document.getElementById('playBtn').textContent='Ⅱ'}
+function playItem(t){document.getElementById('nowTitle').textContent=decodeURIComponent(t);document.getElementById('nowSub').textContent='Demo placeholder — add a licensed file to play';}
+document.getElementById('playBtn').onclick=()=>{if(!audio.src)return;if(audio.paused){audio.play();document.getElementById('playBtn').textContent='Ⅱ'}else{audio.pause();document.getElementById('playBtn').textContent='▶'}};
+audio.addEventListener('timeupdate',()=>{if(audio.duration)document.getElementById('progressFill').style.width=(audio.currentTime/audio.duration*100)+'%'});
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+home();
+</script>
+</body>
+</html>
